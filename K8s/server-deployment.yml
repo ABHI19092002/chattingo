@@ -21,11 +21,13 @@ spec:
             - containerPort: 8080
           env:
             - name: SPRING_DATASOURCE_URL
-              value: jdbc:mysql://sql:3306/chattingo_db?createDatabaseIfNotExist=true
-            - name : SPRING_DATASOURCE_USERNAME
+              value: jdbc:mysql://sql-svc:3306/chattingo_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+            - name: SPRING_DATASOURCE_USERNAME
               value: root
-            - name : SPRING_DATASOURCE_PASSWORD
+            - name: SPRING_DATASOURCE_PASSWORD
               value: root
+            - name: JWT_SECRET
+              value: super-secret-jwt-key-chattingo-2026-min-32-chars
           readinessProbe:
             httpGet:
               path: /
