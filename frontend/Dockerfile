@@ -2,7 +2,7 @@
 FROM node:18-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm install --legacy-peer-deps --no-audit --no-fund && npm cache clean --force
+RUN npm install redux@4.2.1 --legacy-peer-deps --no-audit --no-fund && npm cache clean --force
 COPY . .
 RUN npm run build
 
