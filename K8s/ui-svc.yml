@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: ui-svc
+  namespace: java-app
+spec:
+  selector:
+    app: ui
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+      nodeport: 30080
+  type: NodePort

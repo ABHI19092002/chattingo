@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server
+  namespace: java-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: server
+  template:
+    metadata:
+      labels:
+        app: server
+    spec:
+      containers:
+        - name: server
+          image: abhidocker9755/chattingo-server:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://sql:3306/chattingo_db?createDatabaseIfNotExist=true
+            - name : SPRING_DATASOURCE_USERNAME
+              value: root
+            - name : SPRING_DATASOURCE_PASSWORD
+              value: root
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              failureThreshold: 3

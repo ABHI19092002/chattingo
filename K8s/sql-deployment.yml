@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sql
+  namespace: java-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sql
+  template:
+    metadata:
+      labels:
+        app: sql
+    spec:
+      containers:
+        - name: sql
+          image: mysql:8.0.33
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "root"
+            - name: MYSQL_DATABASE
+              value: "chattingo_db"
+          volumeMounts:
+            - name: java-app-data
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: java-app-data
+          persistentVolumeClaim:
+            claimName: sql-pvc
+          
