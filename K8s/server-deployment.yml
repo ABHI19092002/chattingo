@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: server
-          image: abhidocker9755/chattingo-server:latest
+          image: abhidocker9755/chattingo-backend:v1
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
